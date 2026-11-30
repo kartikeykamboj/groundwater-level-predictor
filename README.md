@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- Header Banner -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0c4a6e,50:0284c7,100:0ea5e9&height=210&section=header&text=Ground%20Water%20Level%20Predictor&fontSize=38&fontColor=ffffff&fontAlignY=38&desc=Full-Stack%20Aquifer%20Monitoring%20%26%20OLS%20Forecasting%20Dashboard&descAlignY=58&descSize=16" width="100%" alt="Ground Water Level Predictor Banner" />
+<img src="./docs/banner.png" width="100%" alt="Ground Water Level Predictor Banner" />
 
 <!-- Tech & Project Badges -->
 <p align="center">
