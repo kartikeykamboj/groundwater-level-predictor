@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AquaSense — Ground Water Level Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand-pill">Hydrology &amp; Forecasting Dashboard</div>
+      <h1>Ground Water Level Predictor</h1>
+      <p>Analyze historical aquifer depth (mbgl) and forecast upcoming water table trends</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Filter & Forecast Controls -->
+    <section class="card toolbar">
+      <div class="toolbar-controls">
+        <div class="field-group">
+          <label for="stationFilter">Monitoring Station</label>
+          <select id="stationFilter">
+            <option value="">All Stations</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="stepsSelect">Forecast Horizon</label>
+          <select id="stepsSelect">
+            <option value="3">Next 3 Periods</option>
+            <option value="6" selected>Next 6 Periods</option>
+            <option value="12">Next 12 Periods</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="status-pill" id="trendPill">
+        <span class="dot"></span>
+        <span id="trendBadge">Analyzing trend...</span>
+      </div>
+    </section>
+
+    <!-- KPI Metric Cards -->
+    <section class="kpi-grid">
+      <div class="card kpi-card">
+        <span class="kpi-label">Latest Recorded Depth</span>
+        <strong class="kpi-value" id="latestDepthKpi">-- m</strong>
+        <span class="kpi-sub" id="latestDateKpi">Most recent entry</span>
+      </div>
+
+      <div class="card kpi-card">
+        <span class="kpi-label">Next Forecasted Depth</span>
+        <strong class="kpi-value accent-orange" id="nextPredKpi">-- m</strong>
+        <span class="kpi-sub">Projected 1 step ahead</span>
+      </div>
+
+      <div class="card kpi-card">
+        <span class="kpi-label">Total Readings</span>
+        <strong class="kpi-value" id="totalCountKpi">0</strong>
+        <span class="kpi-sub">Historical data points</span>
+      </div>
+    </section>
+
+    <!-- Chart Section -->
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2>Historical vs. Predicted Water Table Depth</h2>
+          <p class="hint">Measured in meters below ground level (mbgl) — higher values indicate deeper water.</p>
+        </div>
+      </div>
+      <div class="chart-box">
+        <canvas id="waterChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Two-Column Bottom Layout: Form + Table -->
+    <div class="bottom-grid">
+      <section class="card">
+        <h2>Add Historical Reading</h2>
+        <p class="hint">Enter a new observation to recalculate the regression line immediately.</p>
+        <form id="readingForm" class="stack-form">
+          <div class="field-group">
+            <label for="stationInput">Station Name</label>
+            <input type="text" id="stationInput" placeholder="e.g., North Block Well" required />
+          </div>
+
+          <div class="form-row">
+            <div class="field-group">
+              <label for="yearInput">Year</label>
+              <input type="number" id="yearInput" placeholder="2026" min="1990" max="2100" required />
+            </div>
+
+            <div class="field-group">
+              <label for="monthInput">Month</label>
+              <select id="monthInput" required>
+                <option value="">Choose...</option>
+                <option value="1">January</option>
+                <option value="2">February</option>
+                <option value="3">March</option>
+                <option value="4">April</option>
+                <option value="5">May</option>
+                <option value="6">June</option>
+                <option value="7">July</option>
+                <option value="8">August</option>
+                <option value="9">September</option>
+                <option value="10">October</option>
+                <option value="11">November</option>
+                <option value="12">December</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="depthInput">Depth Below Ground (meters)</label>
+            <input type="number" step="0.01" id="depthInput" placeholder="e.g., 13.80" required />
+          </div>
+
+          <button type="submit" class="btn-primary">Save &amp; Update Forecast</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Recorded Historical Data</h2>
+        <p class="hint">Chronological readings used to train the prediction model.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Station</th>
+                <th>Period</th>
+                <th>Depth</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="readingsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
